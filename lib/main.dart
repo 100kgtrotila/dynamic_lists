@@ -14,7 +14,7 @@ class TodoApp extends StatelessWidget {
     return MaterialApp(
       title: 'My Tasks',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
+      theme: AppTheme.lightTheme,
       home: const TodoScreen(),
     );
   }

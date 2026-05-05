@@ -18,19 +18,48 @@ class Task {
     this.category = TaskCategory.personal,
     this.priority = Priority.medium,
   });
+
+  Color get priorityColor {
+    switch (priority) {
+      case Priority.high:
+        return Colors.red;
+      case Priority.medium:
+        return Colors.orange;
+      case Priority.low:
+        return Colors.green;
+    }
+  }
+
+  IconData get categoryIcon {
+    switch (category) {
+      case TaskCategory.work:
+        return Icons.work;
+      case TaskCategory.personal:
+        return Icons.person;
+      case TaskCategory.shopping:
+        return Icons.shopping_cart;
+    }
+  }
+
   void toggle() {
     isDone = !isDone;
   }
 
-  Color get priorityColor => switch (priority) {
-    Priority.low => Colors.green,
-    Priority.medium => Colors.orange,
-    Priority.high => Colors.red,
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'title': title,
+    'isDone': isDone,
+    'category': category.index,
+    'priority': priority.index,
   };
 
-  IconData get categoryIcon => switch (category) {
-    TaskCategory.work => Icons.work,
-    TaskCategory.personal => Icons.person,
-    TaskCategory.shopping => Icons.shopping_cart,
-  };
+  factory Task.fromJson(Map<String, dynamic> json) {
+    return Task(
+      id: json['id'],
+      title: json['title'],
+      isDone: json['isDone'],
+      category: TaskCategory.values[json['category'] ?? 1],
+      priority: Priority.values[json['priority'] ?? 1],
+    );
+  }
 }
