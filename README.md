@@ -1,17 +1,54 @@
-# dynamic_lists
+# Лабораторна робота №5: Динамічні списки - To-Do List
+**Виконав:** Маринич Данило
 
-A new Flutter project.
+---
 
-## Getting Started
+## 📱 Про проєкт
+Цей застосунок є повноцінним To-Do List трекером з функціоналом CRUD (створення, читання, оновлення, видалення) задач. Основний акцент зроблено на роботі з динамічними списками, керуванні станом застосунку та локальному збереженні даних.
 
-This project is a starting point for a Flutter application.
+### Виконані вимоги:
+- ✅ Використано `ListView.builder` для оптимізованого відображення динамічного списку.
+- ✅ Реалізовано додавання задач через виклик `AlertDialog` із вбудованою формою.
+- ✅ Реалізовано зміну статусу задачі та видалення через свайп (`Dismissible`).
+- ✅ Додано **Empty State** (екран порожнього списку) та панель статистики (відсоток виконаних задач).
+- ✅ **Варіант A:** Реалізовано категоризацію задач (`TaskCategory`) з можливістю фільтрації списку через `FilterChip`.
+- ✅ **Варіант B:** Додано пріоритети задач (`Priority`) з відповідною візуальною індикацією (кольори та іконки).
+- ✅ **Варіант C:** Реалізовано локальне збереження списку задач за допомогою `SharedPreferences` (серіалізація в JSON).
 
-A few resources to get you started if this is your first Flutter project:
+---
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## 🏗 Архітектура проєкту
+Проєкт дотримується **Feature-based** підходу, логіка відділена від UI-компонентів:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- `lib/core/` — глобальні налаштування (`theme.dart`).
+- `lib/features/todo/models/` — структури даних та логіка серіалізації (`task.dart`).
+- `lib/features/todo/screens/` — головний екран додатку (`todo_screen.dart`).
+- `lib/features/todo/widgets/` — декомпозиовані, незалежні UI-компоненти:
+  - `add_task_dialog.dart` — форма додавання.
+  - `category_filter.dart` — горизонтальний скрол з чіпами фільтрів.
+  - `statistics_bar.dart` — панель статистики зверху.
+  - `task_tile.dart` — картка окремої задачі зі свайпом.
+  - `empty_state.dart` — заглушка порожнього екрану.
+
+---
+
+## 🎓 Відповіді на питання
+
+**1. Яка різниця між ListView та ListView.builder?**  
+Звичайний `ListView` створює та завантажує в пам'ять абсолютно всі свої елементи одразу, що погано для великих списків. `ListView.builder` рендерить елементи "ліниво" (lazy loading) — лише ті, які зараз знаходяться у видимій зоні екрана. При скролі старі елементи видаляються з пам'яті, а нові створюються, що суттєво економить ресурси.
+
+**2. Навіщо потрібен key в Dismissible?**  
+Властивість `key` необхідна Flutter для однозначної ідентифікації віджета в дереві. Коли ми видаляємо елемент зі списку свайпом, Flutter має точно знати, який саме віджет потрібно анімувати та видалити з `Widget Tree`. Без унікального ключа (наприклад, ID задачі) фреймворк може переплутати елементи і видалити неправильну картку або викликати краш.
+
+**3. Як працює setState()?**  
+`setState()` — це сигнал для фреймворку, який каже: "Стан (дані) цього віджета змінився". Отримавши цей сигнал, Flutter викликає метод `build()` заново і перемальовує UI з урахуванням нових актуальних даних.
+
+**4. Чому треба dispose() TextEditingController?**  
+`TextEditingController` створює підписки та утримує ресурси в пам'яті (наприклад, слухає кожне натискання клавіші). Якщо екран або віджет зникає, ці ресурси залишаються висіти в пам'яті. Метод `dispose()` звільняє ці ресурси, запобігаючи витоку пам'яті (Memory Leak).
+
+---
+
+## 📸 Скріншоти
+![Tasks](screenshots/tasks.png)
+![Empty State](screenshots/emptystate.png)
+![Swipe to delete](screenshots/swipetodelete.png)
